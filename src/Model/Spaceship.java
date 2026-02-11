@@ -30,11 +30,12 @@ public class Spaceship {
         this.fuel += amount;
     }
 
-    public void takeDamage(int amount){
+    public int takeDamage(int amount){
         this.integrity -= amount;
         if(this.integrity < 0){
             this.integrity = 0;
         }
+        return this.integrity;
     }
 
     public void useSpareParts(int amount){
@@ -86,4 +87,7 @@ public class Spaceship {
     }
 
 
+    public void setIntegrity(int i) {
+
+    }
 }

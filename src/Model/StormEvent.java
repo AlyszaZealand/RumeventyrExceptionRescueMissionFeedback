@@ -5,7 +5,7 @@ import java.util.Random;
 public class StormEvent extends Event {
 
     private static final Random RANDOM = new Random();
-    private Spaceship spaceship = new Spaceship();
+    private Spaceship spaceship = gameState.getSpaceship();
 
     public StormEvent(GameState gameState, IntReader intReader) {
         super(gameState, intReader);
@@ -14,9 +14,11 @@ public class StormEvent extends Event {
     @Override
     public String resultMessage(int damage) {
         return "Storm skade : - "+ damage +"\n" +
-                "Shield level: " + spaceship.getShieldLevel() + " reducerer skade med " + spaceship.getShieldLevel() +"\n" +
-                "Integritet: " + spaceship.getIntegrity() +"\n" +
-                "Brændstof: " + spaceship.getFuel();
+                "Shield level: " + spaceship.getShieldLevel() + " reducerer skade med " + spaceship.getShieldLevel() +"\n";
+//                "Integritet: " + spaceship.getIntegrity() +"\n" +
+//                "Brændstof: " + spaceship.getFuel();
+
+                    // SKRIV " -fuel " her, se opdateret fuel i Status.
     }
     @Override
     public String missionMessage() {
@@ -33,7 +35,7 @@ public class StormEvent extends Event {
 
     @Override
     public void play() {
-        Spaceship spaceship = gameState.getSpaceship(); // ?
+        // ?
         System.out.println(missionMessage());
 
         int damage;
@@ -49,9 +51,7 @@ public class StormEvent extends Event {
                 damage = random.nextInt(50);
             }
             spaceship.takeDamage(damage);
-            if (spaceship.getIntegrity() > 0) {
-                System.out.println(resultMessage(damage));
-            }
+
         }  else {
                 if (shield > 0) {
                     damage = random.nextInt(20) / spaceship.getShieldLevel();
@@ -61,13 +61,18 @@ public class StormEvent extends Event {
                 spaceship.burnFuel(10);
 
                 spaceship.takeDamage(damage);
-                if (spaceship.getIntegrity() > 0) {
-                    System.out.println(resultMessage(damage));
-                }
+
         }
 
-        gameState.addLog("Event 1: Storm valgt, rå skade " + damage + ", shield reduceret ");
-                //reduced + ", endelig skade " + finalDamage);
+//        int shield = spaceship.getShieldLevel();
+//        int reduced =
+//        int finalDamage = damage - reduced;
+//
+//        spaceship.setIntegrity(spaceship.getIntegrity() - spaceship.takeDamage());
+
+        System.out.println(resultMessage(damage));
+
+        gameState.addLog("Event 1: Storm valgt, rå skade " + damage + ", shield reduceret "+ damage + ", endelig skade " + spaceship.getIntegrity());
 
     }
 }
